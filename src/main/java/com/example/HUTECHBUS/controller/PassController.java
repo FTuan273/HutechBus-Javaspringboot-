@@ -13,6 +13,7 @@ import com.example.HUTECHBUS.model.TicketPass;
 import com.example.HUTECHBUS.repository.TicketPassRepository;
 import com.example.HUTECHBUS.model.PassPackage;
 import com.example.HUTECHBUS.repository.PassPackageRepository;
+import com.example.HUTECHBUS.repository.UserVoucherRepository;
 import java.security.Principal;
 import java.util.Map;
 import java.util.Optional;
@@ -32,6 +33,9 @@ public class PassController {
 
     @Autowired
     private PassPackageRepository passPackageRepository;
+
+    @Autowired
+    private UserVoucherRepository userVoucherRepository;
 
     @Autowired
     private VnPayService vnPayService;

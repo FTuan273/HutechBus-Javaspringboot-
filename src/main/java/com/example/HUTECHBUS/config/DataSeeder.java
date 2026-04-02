@@ -8,6 +8,12 @@ import com.example.HUTECHBUS.repository.StopRepository;
 import com.example.HUTECHBUS.repository.UserRepository;
 import com.example.HUTECHBUS.repository.VoucherRepository;
 import com.example.HUTECHBUS.model.Voucher;
+import com.example.HUTECHBUS.model.TicketPass;
+import com.example.HUTECHBUS.model.PassPackage;
+import com.example.HUTECHBUS.model.UserVoucher;
+import com.example.HUTECHBUS.repository.TicketPassRepository;
+import com.example.HUTECHBUS.repository.PassPackageRepository;
+import com.example.HUTECHBUS.repository.UserVoucherRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +22,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Set;
+import java.time.LocalDateTime;
 
 /**
  * Khởi tạo dữ liệu mẫu cho cơ sở dữ liệu HUTECHBUS khi ứng dụng khởi động.
@@ -36,7 +43,10 @@ public class DataSeeder {
             StopRepository stopRepository,
             RouteRepository routeRepository,
             PasswordEncoder passwordEncoder,
-            VoucherRepository voucherRepository) {
+            VoucherRepository voucherRepository,
+            TicketPassRepository ticketPassRepository,
+            PassPackageRepository passPackageRepository,
+            UserVoucherRepository userVoucherRepository) {
         return args -> {
             // Xóa toàn bộ dữ liệu cũ để re-seed sạch
             userRepository.deleteAll();
@@ -345,6 +355,6 @@ public class DataSeeder {
             adminV2.setStatus("ACTIVE");
             adminV2.setAcquiredDate(LocalDateTime.now());
             userVoucherRepository.save(adminV2);
-            } // Kết thúc if (stopRepository.count() == 0)
         };
-}}
+    }
+}
